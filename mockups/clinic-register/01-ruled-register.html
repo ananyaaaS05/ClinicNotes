@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8fc">
+  <title>ClinicNotes · Ruled register</title>
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="shared.css">
+  <link rel="stylesheet" href="01-ruled-register.css">
+</head>
+<body>
+  <svg aria-hidden="true" width="0" height="0" style="position:absolute">
+    <filter id="inkBleed" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" seed="3" result="grain"/>
+      <feDisplacementMap in="SourceGraphic" in2="grain" scale=".65"/>
+    </filter>
+  </svg>
+  <main>
+    <section class="screen register-screen" id="register" aria-labelledby="register-title">
+      <header class="masthead">
+        <p class="clinic-name">Saanjh Clinic</p>
+        <p class="small-copy register-date">6 December 2026</p>
+      </header>
+      <h1 class="note-title" id="register-title">Visit notes</h1>
+      <p class="note-count">Four recent visits</p>
+
+      <ol class="register-list">
+        <li class="note-row">
+          <a href="#visit" aria-label="Open Asha Rao's visit note">
+            <div class="row-top"><h2 class="patient-name">Asha Rao</h2><span class="sync-stamp"><span class="local">On this device</span><span class="synced">Synced</span></span></div>
+            <p class="visit-date">6 Dec 2026</p>
+            <p class="symptom-summary">Fever for two days, mild cough.</p>
+          </a>
+        </li>
+        <li class="note-row">
+          <div class="row-top"><h2 class="patient-name">Farida Begum</h2><span class="sync-stamp"><span class="local">On this device</span><span class="synced">Synced</span></span></div>
+          <p class="visit-date">5 Dec 2026</p>
+          <p class="symptom-summary">Knee pain after a long walk.</p>
+        </li>
+        <li class="note-row">
+          <div class="row-top"><h2 class="patient-name">Kishan Patel</h2><span class="sync-stamp"><span class="local">On this device</span><span class="synced">Synced</span></span></div>
+          <p class="visit-date">5 Dec 2026</p>
+          <p class="symptom-summary">Follow-up for blood pressure.</p>
+        </li>
+        <li class="note-row">
+          <div class="row-top"><h2 class="patient-name">Lakshmi Nair</h2><span class="sync-stamp"><span class="local">On this device</span><span class="synced">Synced</span></span></div>
+          <p class="visit-date">4 Dec 2026</p>
+          <p class="symptom-summary">Headache since yesterday.</p>
+        </li>
+      </ol>
+      <a class="new-note" href="#visit">New note</a>
+      <p class="small-copy sample-note">Sample records · not real patient data</p>
+    </section>
+
+    <section class="screen visit-screen" id="visit" aria-labelledby="visit-title">
+      <header class="masthead">
+        <a class="back-link" href="#register">Back to notes</a>
+        <span class="sync-stamp"><span class="local">On this device</span><span class="synced">Synced</span></span>
+      </header>
+      <div class="patient-strip">
+        <h1 class="patient-name">Asha Rao</h1>
+        <p class="patient-meta"><span>42 years</span><span>6 December 2026</span></p>
+      </div>
+      <h2 class="visit-title" id="visit-title">Visit note</h2>
+      <form class="visit-form">
+        <section class="note-field">
+          <label class="field-label" for="symptoms">Symptoms</label>
+          <div class="writing-area"><div class="rule-line"></div><div class="rule-line"></div><textarea id="symptoms" rows="2" aria-label="Symptoms"></textarea></div>
+          <div class="chip-list">
+            <button class="chip" type="button" data-target="symptoms" data-fill="Fever" aria-pressed="false">Fever</button>
+            <button class="chip" type="button" data-target="symptoms" data-fill="Cough" aria-pressed="false">Cough</button>
+            <button class="chip" type="button" data-target="symptoms" data-fill="Fatigue" aria-pressed="false">Fatigue</button>
+          </div>
+        </section>
+        <section class="note-field">
+          <label class="field-label" for="diagnosis">Diagnosis</label>
+          <div class="writing-area"><div class="rule-line"></div><div class="rule-line"></div><textarea id="diagnosis" rows="2" aria-label="Diagnosis"></textarea></div>
+          <div class="chip-list">
+            <button class="chip" type="button" data-target="diagnosis" data-fill="Viral fever" aria-pressed="false">Viral fever</button>
+            <button class="chip" type="button" data-target="diagnosis" data-fill="Review needed" aria-pressed="false">Review needed</button>
+          </div>
+        </section>
+        <section class="note-field">
+          <label class="field-label" for="treatment">Treatment</label>
+          <div class="writing-area"><div class="rule-line"></div><div class="rule-line"></div><textarea id="treatment" rows="2" aria-label="Treatment"></textarea></div>
+          <div class="chip-list">
+            <button class="chip" type="button" data-target="treatment" data-fill="Rest and fluids" aria-pressed="false">Rest and fluids</button>
+            <button class="chip" type="button" data-target="treatment" data-fill="Follow-up" aria-pressed="false">Follow-up</button>
+          </div>
+        </section>
+      </form>
+      <p class="autosave-copy">Edits save as you type.</p>
+    </section>
+  </main>
+  <script src="mockup.js"></script>
+</body>
+</html>

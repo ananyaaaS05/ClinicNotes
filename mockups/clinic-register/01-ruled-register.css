@@ -1,0 +1,39 @@
+.register-screen {
+  padding-top: 23px;
+}
+
+.register-date {
+  padding-top: 2px;
+}
+
+.register-screen .register-list {
+  margin-top: 19px;
+}
+
+.register-screen .note-row {
+  min-height: 103px;
+}
+
+.register-screen .note-row a {
+  padding-bottom: 0;
+}
+
+.register-screen .visit-date {
+  margin: 2px 0 0;
+}
+
+.register-screen .symptom-summary {
+  margin-top: 2px;
+}
+
+.register-screen .new-note {
+  margin-top: 2px;
+}
+
+.sample-note {
+  margin: 13px 0 0;
+}
+
+.visit-screen {
+  padding-top: 17px;
+}

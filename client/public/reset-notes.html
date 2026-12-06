@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Reset local notes</title>
+  </head>
+  <body>
+    <script>
+      const request = indexedDB.deleteDatabase('clinicnotes-visit-notes')
+      request.onsuccess = () => {
+        location.replace('/')
+      }
+      request.onerror = () => {
+        location.replace('/')
+      }
+    </script>
+  </body>
+</html>

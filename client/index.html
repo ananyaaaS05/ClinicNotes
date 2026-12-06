@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#F7F8FC" />
+    <meta name="description" content="Offline patient visit notes" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script>
+      (() => {
+        const validThemes = ['light', 'night', 'sunlight', 'auto']
+        const defaults = {
+          textSize: 'normal',
+          reduceMotion: 'system',
+          leftHanded: false,
+          language: 'en',
+        }
+        let theme = 'auto'
+        let settings = defaults
+        try {
+          const savedTheme = localStorage.getItem('clinicnotes-theme')
+          theme = validThemes.includes(savedTheme) ? savedTheme : 'auto'
+        } catch {
+          theme = 'auto'
+        }
+        try {
+          const savedSettings = JSON.parse(localStorage.getItem('clinicnotes-device-settings-v1') || 'null')
+          if (
+            savedSettings
+            && ['normal', 'large', 'extra-large'].includes(savedSettings.textSize)
+            && ['system', 'on', 'off'].includes(savedSettings.reduceMotion)
+            && typeof savedSettings.leftHanded === 'boolean'
+            && ['en', 'hi'].includes(savedSettings.language)
+          ) {
+            settings = { ...defaults, ...savedSettings }
+          }
+        } catch {
+          settings = defaults
+        }
+        document.documentElement.dataset.theme = theme
+        document.documentElement.dataset.textSize = settings.textSize
+        document.documentElement.dataset.motion = settings.reduceMotion
+        document.documentElement.dataset.handedness = settings.leftHanded ? 'left' : 'right'
+        document.documentElement.lang = settings.language
+        const isDark = theme === 'night'
+          || (theme === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches)
+        document.querySelector('meta[name="theme-color"]').content = isDark
+          ? '#0E1530'
+          : theme === 'sunlight' ? '#FFFFFF' : '#F7F8FC'
+      })()
+    </script>
+    <link rel="stylesheet" href="/src/styles.css" />
+    <title>ClinicNotes</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
